@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0994 – Medical Supply</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="game-header">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">+</div>
+        <div>
+          <h1 class="game-title">G0994 – MEDICAL SUPPLY</h1>
+          <p class="game-subtitle">2D Emergency Supply Run</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-pause" class="btn btn-secondary" type="button" hidden>Pause</button>
+        <button id="btn-restart" class="btn btn-secondary" type="button" hidden>Restart</button>
+      </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="game-stage">
+      <!-- HUD Bar (visible during gameplay) -->
+      <section id="hud" class="hud" aria-label="Game Status" hidden>
+        <div class="hud-card">
+          <span class="hud-label">Score</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Supplies</span>
+          <span id="hud-supplies" class="hud-value">0</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Wave</span>
+          <span id="hud-wave" class="hud-value">1</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Integrity</span>
+          <span id="hud-lives" class="hud-value hud-lives">♥♥♥</span>
+        </div>
+      </section>
+
+      <!-- Canvas Frame -->
+      <div class="canvas-wrapper">
+        <canvas id="game-canvas" width="900" height="540" aria-label="Medical Supply 2D Game Canvas">
+          Your browser does not support the HTML5 canvas element.
+        </canvas>
+
+        <!-- Main Menu Overlay -->
+        <div id="screen-menu" class="overlay screen-menu">
+          <div class="overlay-card">
+            <div class="emblem" aria-hidden="true">
+              <span class="emblem-cross">+</span>
+            </div>
+            <p class="eyebrow">PROJECT G0994</p>
+            <h2>MEDICAL SUPPLY</h2>
+            <p class="description">
+              Navigate the supply unit across the zone, collect critical medical kits, and avoid biohazard obstacles to keep the clinic stocked.
+            </p>
+            <div class="controls-preview">
+              <div class="control-pill"><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> Move</div>
+              <div class="control-pill"><kbd>P</kbd> Pause</div>
+            </div>
+            <div class="menu-actions">
+              <button id="btn-start" class="btn btn-primary btn-lg" type="button">Start Game</button>
+              <button id="btn-how" class="btn btn-outline" type="button">How to Play</button>
+            </div>
+            <div id="how-to-play" class="how-to-play" hidden>
+              <ul>
+                <li><strong>Medkit (+10):</strong> Standard first-aid supply.</li>
+                <li><strong>Vaccine Vial (+25):</strong> High-priority cold-chain delivery.</li>
+                <li><strong>Blood Pack (+15):</strong> Essential emergency reserve.</li>
+                <li><strong>Hazard (−1 Integrity):</strong> Damaged waste crate — dodge it.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="screen-pause" class="overlay" hidden>
+          <div class="overlay-card compact">
+            <h2>Game Paused</h2>
+            <p class="description">Take a breather. Your supply run is standing by.</p>
+            <div class="menu-actions">
+              <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+              <button id="btn-menu" class="btn btn-outline" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="screen-gameover" class="overlay" hidden>
+          <div class="overlay-card compact">
+            <p class="eyebrow danger">RUN COMPLETE</p>
+            <h2>Clinic Out of Stock</h2>
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span>Final Score</span>
+                <strong id="final-score">0</strong>
+              </div>
+              <div class="summary-item">
+                <span>Supplies Saved</span>
+                <strong id="final-supplies">0</strong>
+              </div>
+              <div class="summary-item">
+                <span>Wave Reached</span>
+                <strong id="final-wave">1</strong>
+              </div>
+            </div>
+            <div class="menu-actions">
+              <button id="btn-play-again" class="btn btn-primary" type="button">Play Again</button>
+              <button id="btn-gameover-menu" class="btn btn-outline" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Pointer Touch Controls -->
+      <div id="touch-controls" class="touch-controls" hidden>
+        <button id="btn-left" class="btn btn-touch" type="button" aria-label="Move Left">◀</button>
+        <button id="btn-right" class="btn btn-touch" type="button" aria-label="Move Right">▶</button>
+      </div>
+    </main>
+
+    <!-- Footer Legend -->
+    <footer class="game-footer">
+      <div class="legend">
+        <span class="legend-item"><i class="dot dot-medkit"></i> Medkit</span>
+        <span class="legend-item"><i class="dot dot-vaccine"></i> Vaccine</span>
+        <span class="legend-item"><i class="dot dot-blood"></i> Blood Pack</span>
+        <span class="legend-item"><i class="dot dot-hazard"></i> Hazard</span>
+      </div>
+      <div class="footer-meta">G0994 – Medical Supply</div>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
